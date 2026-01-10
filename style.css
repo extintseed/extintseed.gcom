@@ -1,0 +1,860 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #1f1f1f;
+    padding-top: 60px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+/* Barra Superior */
+.header {
+    background-color: #1F1F1F; /* Fondo gris */
+    padding: 10px 20px; /* Espaciado interno */
+    height: 60px; /* Altura compacta */
+    display: flex;
+    align-items: center; /* Centra verticalmente los elementos */
+    justify-content: space-between; /* Distribuye el espacio entre el logo y el menú */
+}
+/* Logo */
+.logo img {
+    height: 40px; /* Tamaño del logo */
+    width: auto; /* Mantiene la proporción */
+}
+/* Menú de Navegación */
+.navbar ul {
+    display: flex;
+    gap: 20px; /* Espacio entre elementos del menú */
+    list-style: none; /* Elimina los puntos de la lista */
+    margin: 0;
+    padding: 0;
+}
+.navbar ul li a {
+    color: #FFFFFF; /* Texto blanco */
+    text-decoration: none; /* Sin subrayado */
+    font-size: 16px; /* Tamaño de la fuente */
+    transition: color 0.3s ease; /* Transición suave al pasar el mouse */
+}
+.navbar ul li a:hover {
+    color: #CF2D3A; /* Color rojo al pasar el mouse */
+}
+/* Menú desplegable en móviles */
+#menu {
+    display: none; /* Oculta el checkbox */
+}
+.menu-icono {
+    width: 25px; /* Tamaño del ícono del menú */
+    display: none; /* Oculta el ícono en pantallas grandes */
+}
+@media (max-width: 768px) {
+    .menu-icono {
+        display: block; /* Muestra el ícono del menú en móviles */
+    }
+
+    .navbar {
+        position: absolute;
+        top: 60px; /* Ajusta la posición del menú desplegable */
+        left: 0;
+        right: 0;
+        background-color: #1F1F1F;
+        display: none; /* Oculta el menú por defecto */
+    }
+
+    .navbar.active {
+        display: block; /* Muestra el menú cuando está activo */
+    }
+
+    .navbar ul {
+        flex-direction: column; /* Apila los elementos del menú */
+        gap: 10px;
+        padding: 10px 20px;
+    }
+
+    .navbar ul li a {
+        font-size: 18px; /* Tamaño de fuente más grande en móviles */
+    }
+}
+/* Carrusel */
+.carrusel {
+    position: relative;
+    width: 100%;
+    height: 90vh; /* Altura del carrusel */
+    overflow: hidden;
+}
+.carrusel-item {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+.carrusel-item.active {
+    opacity: 1;
+}
+.carrusel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* Estilos para el texto dentro del carrusel */
+.carrusel-texto {
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    text-align: left;
+    color: #FFFFFF; /* Color del texto */
+    z-index: 2;
+    width: 80%;
+    padding: 20px; /* Espaciado interno */
+    background-color: transparent;
+    border-radius: 10px; /* Bordes redondeados */
+}
+
+/* Estilos para el título */
+.carrusel-texto h1 {
+    font-size: 90px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-family: 'Bebas Neue', cursive;
+    margin-bottom: 15px;
+    white-space: normal;
+    line-height: 1.1;
+    /* Borde oscuro con text-shadow */
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 1);
+}
+
+/* Estilos para el párrafo */
+.carrusel-texto p {
+    font-size: 30px;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.4;
+    margin: 0 0 20px 0;
+    max-width: 90%;
+    /* Borde oscuro con text-shadow */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 1);
+}
+
+/* Flechas de Navegación */
+.carrusel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: transparent; /* Sin fondo */
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+    height: 80px; /* Altura de la flecha */
+    width: 40px; /* Ancho de la flecha */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease; /* Transición suave al pasar el mouse */
+}
+
+/* Flecha izquierda */
+.carrusel-btn-prev {
+    left: 20px; /* Posición desde la izquierda */
+}
+
+/* Flecha derecha */
+.carrusel-btn-next {
+    right: 20px; /* Posición desde la derecha */
+}
+
+/* Cambiar opacidad al pasar el mouse */
+.carrusel-btn:hover {
+    opacity: 0.8; /* Efecto hover */
+}
+
+/* Estilo de las imágenes */
+.carrusel-btn img {
+    width: 100%; /* Ajusta el tamaño de la imagen */
+    height: auto; /* Mantiene la proporción */
+}
+
+/* Botón de INFORMACIÓN fijo */
+.btn-fijo {
+    position: absolute;
+    bottom: 40px; /* Distancia desde la parte inferior */
+    left: 12%; /* Misma distancia que la columna de textos */
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 25px;
+    background-color: #D82E37;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 20px;
+    font-family: 'Bebas Neue', cursive;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn-fijo:hover {
+    background-color: #B4272E;
+}
+.whatsapp-icono {
+    width: 24px;
+    height: 24px;
+}
+
+/* Texto y Botón sobre el Carrusel */
+.header-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2; /* Asegurar que esté por encima del carrusel */
+    color: #FFFFFF;
+}
+
+.header-txt h1 {
+    font-size: 90px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-family: 'Bebas Neue', cursive;
+    margin-bottom: 25px;
+    white-space: nowrap;
+}
+
+.btn-1 {
+    display: inline-block;
+    padding: 11px 25px;
+    background-color: #D82E37;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 20px;
+    font-family: 'Bebas Neue', cursive;
+    margin: 25px 0;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none; /* Elimina el subrayado del enlace */
+}
+
+.btn-1:hover {
+    background-color: #B4272E;
+}
+
+/* Estilos para la sección debajo de la imagen principal */
+.nueva-seccion {
+    background-color: #1F1F1F; /* Fondo oscuro */
+    padding: 30px 0; /* Padding vertical reducido */
+    text-align: center; /* Centrar el texto */
+}
+
+.nueva-seccion-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Cuadrícula adaptable */
+    gap: 30px; /* Aumentar el espacio entre los elementos (horizontal y vertical) */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Estilos para cada item */
+.item {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centrar horizontalmente */
+    text-align: center; /* Centrar el texto */
+    margin: 0 20px; /* Añadir margen horizontal para separar más los ítems */
+}
+
+/* Estilos para los iconos */
+.icono {
+    width: 50px; /* Tamaño del ícono */
+    height: 50px;
+    margin-bottom: 10px; /* Espacio entre el ícono y el texto */
+}
+
+/* Estilos para el texto */
+.item p {
+    font-size: 16px; /* Tamaño del texto */
+    color: #ffffff; /* Color del texto */
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    line-height: 1.4; /* Espaciado entre líneas */
+}
+
+.menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+.logo img {
+    width: auto; 
+    height: 50px; 
+}
+
+.menu .navbar ul li {
+    position: relative;
+    float: left;
+}
+
+.menu .navbar ul li a {
+    font-size: 18px;
+    padding: 20px;
+    color: #FFFFFF;
+    display: block;
+}
+
+.menu .navbar ul li a:hover {
+    color: #CF2D3A;
+}
+
+#menu {
+    display: none;
+}
+
+.menu-icono {
+    width: 25px;
+}
+
+.menu label {
+    cursor: pointer;
+    display: none;
+}
+
+.header-txt {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra horizontalmente */
+    justify-content: center; /* Centra verticalmente */
+    text-align: center; /* Centra el texto */
+    margin-bottom: 45px;
+}
+
+.header-txt h1 {
+    font-size: 90px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-family: 'Bebas Neue', cursive;
+    color: #FFFFFF;
+    margin-bottom: 25px;
+    white-space: nowrap;
+}
+
+.btn-1 {
+    display: inline-block;
+    padding: 11px 25px;
+    background-color: #D82E37;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 20px;
+    font-family: 'Bebas Neue', cursive;
+    margin: 25px 0;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none; /* Elimina el subrayado del enlace */
+}
+
+.btn-1:hover {
+    background-color: #B4272E;
+}
+.header-content {
+    display: flex;
+    flex-direction: column; /* Alinear el contenido verticalmente */
+    align-items: center; /* Centrar horizontalmente */
+    text-align: center; /* Centrar el texto */
+    padding: 20px 0; /* Espaciado interno */
+}
+
+.header-txt {
+    max-width: 800px; /* Limitar el ancho del texto */
+    margin: 0 auto; /* Centrar el bloque */
+}
+
+/* Estilos para la sección NOSOTROS */
+.welcome {
+    display: flex;
+    min-height: 50vh; /* Reducir aún más la altura vertical */
+}
+
+.welcome-1 {
+    background-image: url(Imagenes/Servicios/nosotros.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 50%;
+}
+
+.welcome-2 {
+    width: 50%;
+    padding: 30px 100px; /* Reducir aún más el padding vertical */
+    background-color: #191919;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Distribuir el espacio entre el texto y el botón */
+}
+
+.welcome-2 h2 {
+    font-size: 90px;
+    line-height: 90px; /* Reducir el line-height */
+    color: #FFFFFF;
+    text-transform: uppercase;
+    font-family: 'Bebas Neue', cursive;
+    margin-bottom: 5px; /* Reducir el margen inferior */
+}
+
+.welcome-2 p.b1 {
+    font-size: 30px;
+    color: #CF2D3A;
+    margin: 5px 0; /* Reducir el margen */
+    font-family: 'Bebas Neue', cursive;
+    text-transform: none;
+}
+
+.welcome-2 p.justificado {
+    font-size: 16px;
+    margin: 5px 0; /* Reducir el margen */
+    text-align: justify;
+    line-height: 1.5; /* Reducir el espaciado entre líneas */
+}
+
+.welcome-2 p.blanco {
+    color: #FFFFFF;
+}
+
+/* Estilos para el acordeón */
+.acordeon {
+    margin-top: 15px; /* Reducir el margen superior */
+}
+
+.acordeon-item {
+    margin-bottom: 5px; /* Reducir el margen inferior */
+    border-bottom: 1px solid #CF2D3A;
+}
+
+.acordeon-titulo {
+    width: 100%;
+    padding: 8px; /* Reducir el padding */
+    background-color: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-size: 18px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.acordeon-titulo .icono {
+    font-size: 24px;
+    color: #CF2D3A;
+}
+
+.acordeon-contenido {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    padding: 0 8px; /* Reducir el padding */
+}
+
+.acordeon-contenido p {
+    font-size: 16px;
+    line-height: 1.5; /* Reducir el espaciado entre líneas */
+    margin: 8px 0; /* Reducir el margen */
+}
+
+/* Clase para abrir el acordeón */
+.acordeon-item.abierto .acordeon-contenido {
+    max-height: 200px;
+}
+
+.acordeon-item.abierto .icono {
+    content: "-";
+}
+
+/* Contenedor del botón */
+.btn-container {
+    margin-top: 15px; /* Reducir el margen superior */
+    text-align: center;
+}
+
+/* Estilos para la sección SERVICIOS */
+.services {
+    padding: 40px 0 20px; /* Reducir el padding inferior */
+    text-align: center;
+    background-color: #1F1F1F; /* Fondo oscuro */
+}
+
+.services-txt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px; /* Reducir el margen inferior */
+}
+
+.services-txt h2 {
+    font-size: 90px; /* Tamaño del título */
+    line-height: 90px; /* Reducir el line-height */
+    color: #FFFFFF;
+    text-transform: uppercase;
+    font-family: 'Bebas Neue', cursive;
+    margin-bottom: 10px; /* Reducir el margen inferior */
+}
+
+.services-txt hr {
+    border: 1px solid #CF2D3A;
+    width: 80px;
+    margin-bottom: 10px; /* Reducir el margen inferior */
+}
+
+.services-txt p.blanco {
+    font-size: 16px;
+    color: #FFFFFF; /* Texto en blanco */
+    text-align: justify; /* Texto justificado */
+    line-height: 1.6; /* Espaciado entre líneas */
+    max-width: 1200px; /* Texto más ancho */
+    margin: 0 auto; /* Centrar el texto */
+    padding: 0 20px; /* Padding lateral */
+}
+
+.services-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columnas */
+    gap: 20px; /* Espacio entre los servicios */
+    margin-top: 20px; /* Reducir el margen superior */
+}
+
+.service-item {
+    background-color: transparent; /* Sin fondo negro */
+    padding: 15px; /* Reducir el padding */
+    text-align: left; /* Alinear texto a la izquierda */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Distribuir el espacio verticalmente */
+}
+
+.service-item img {
+    width: 100%; /* La imagen ocupa todo el ancho del cuadro */
+    height: 200px; /* Aumentar la altura de las imágenes */
+    object-fit: cover; /* Ajustar la imagen sin distorsión */
+    border-radius: 10px; /* Bordes redondeados */
+    margin-bottom: 10px; /* Reducir el margen inferior */
+}
+
+.service-item h3 {
+    font-size: 24px; /* Tamaño del título del servicio */
+    color: #FFFFFF;
+    font-family: 'Bebas Neue', cursive;
+    margin-bottom: 10px;
+    text-align: left; /* Alinear título a la izquierda */
+}
+
+.service-item p.blanco {
+    font-size: 16px; /* Tamaño del texto */
+    color: #FFFFFF; /* Texto en blanco */
+    text-align: left; /* Alinear texto a la izquierda */
+    line-height: 1.5; /* Espaciado entre líneas */
+    margin-bottom: 10px; /* Reducir el margen inferior */
+}
+
+/* Contenedor del botón */
+.btn-container {
+    text-align: left; /* Alinear botón a la izquierda */
+    margin-top: 10px; /* Reducir el margen superior */
+}
+
+/* Botón "Conocer Más" */
+.btn-1 {
+    display: inline-block;
+    padding: 8px 16px; /* Reducir el padding del botón */
+    background-color: #D82E37; /* Color rojo */
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px; /* Reducir el tamaño de la fuente */
+    font-family: 'Bebas Neue', cursive;
+    border: none;
+    border-radius: 5px; /* Bordes redondeados */
+    cursor: pointer;
+    text-decoration: none; /* Elimina el subrayado del enlace */
+    transition: background-color 0.3s ease;
+}
+
+.btn-1:hover {
+    background-color: #B4272E; /* Color rojo oscuro al pasar el mouse */
+}
+
+/* Estilos para la sección PRODUCTOS */
+.productos-section {
+    background-color: #1F1F1F; /* Fondo oscuro */
+    padding: 60px 0; /* Espaciado interno */
+    text-align: center; /* Centra el contenido */
+}
+
+/* Título "PRODUCTOS" */
+.productos-title h2 {
+    font-size: 90px; /* Tamaño del título */
+    line-height: 100px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    font-family: 'Bebas Neue', cursive;
+    margin-bottom: 20px;
+}
+
+/* Subtítulo "EXTINTORES PQS" */
+.subtitulo-pqs {
+    background-color: #CF2D3A; /* Fondo rojo */
+    padding: 10px 0; /* Espaciado interno */
+    margin-bottom: 40px; /* Espacio debajo del subtítulo */
+}
+
+.subtitulo-pqs h3 {
+    font-size: 40px; /* Tamaño del subtítulo */
+    color: #FFFFFF;
+    text-transform: uppercase;
+    font-family: 'Bebas Neue', cursive;
+    margin: 0;
+}
+
+/* Cuadrícula de productos */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Cuadrícula adaptable */
+    gap: 20px; /* Espacio entre los productos */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Estilos para cada producto */
+.producto {
+    background-color: #191919; /* Fondo oscuro */
+    padding: 20px;
+    border-radius: 10px; /* Bordes redondeados */
+    text-align: center;
+}
+
+.producto img {
+    width: 100%; /* La imagen ocupa todo el ancho del cuadro */
+    height: auto;
+    border-radius: 10px; /* Bordes redondeados */
+    margin-bottom: 15px;
+}
+
+.producto h4 {
+    font-size: 24px; /* Tamaño del nombre del producto */
+    color: #FFFFFF;
+    font-family: 'Bebas Neue', cursive;
+    margin-bottom: 10px;
+}
+
+/* Estilos para los precios */
+.producto .precio {
+    font-size: 20px; /* Tamaño del precio */
+    color: #CF2D3A; /* Color del precio principal */
+    font-family: 'Bebas Neue', cursive;
+    margin: 0;
+    letter-spacing: 0; /* Elimina el espaciado entre caracteres */
+}
+
+/* Subtítulo "EXTINTORES CO2" */
+.subtitulo-co2 {
+    background-color: #CF2D3A; /* Fondo rojo */
+    padding: 10px 0; /* Espaciado interno */
+    margin: 40px 0; /* Espacio arriba y abajo del subtítulo */
+}
+
+.subtitulo-co2 h3 {
+    font-size: 40px; /* Tamaño del subtítulo */
+    color: #FFFFFF;
+    text-transform: uppercase;
+    font-family: 'Bebas Neue', cursive;
+    margin: 0;
+}
+
+/* Estilos para la sección CONTACTO */
+.contact-section {
+    background-color: #1F1F1F; /* Fondo oscuro */
+    padding: 60px 0 0; /* Padding solo arriba (quitamos el padding inferior) */
+    text-align: center; /* Centra el texto */
+}
+
+.contact-title h2 {
+    font-size: 90px; /* Tamaño similar a "SERVICIOS" */
+    line-height: 100px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    font-family: 'Bebas Neue', cursive;
+    margin-bottom: 20px;
+}
+
+/* Contenedor del mapa y formulario */
+.contenido-footer {
+    display: flex; /* Hace que el mapa y el formulario estén en la misma fila */
+    height: calc(100vh - 200px); /* Altura del viewport menos el espacio del título */
+    max-width: 100%; /* Ocupa todo el ancho disponible */
+    margin: 0 auto;
+}
+
+/* Mapa (izquierda) */
+.mapa {
+    width: 50%; /* Ocupa la mitad izquierda */
+    height: 100%; /* Ocupa toda la altura del contenedor */
+}
+
+.mapa iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Contenedor del formulario */
+.contacto {
+    width: 50%; /* Ocupa la mitad derecha */
+    height: 100%; /* Ocupa toda la altura del contenedor */
+    padding: 40px; /* Espaciado interno */
+    background-color: #191919; /* Color de fondo del formulario */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente el contenido */
+    align-items: center; /* Centra horizontalmente el contenido */
+}
+
+/* Título "Cotizaciones" */
+.cotizaciones-title {
+    font-size: 40px; /* Tamaño del título */
+    color: #FFFFFF;
+    text-transform: uppercase;
+    font-family: 'Bebas Neue', cursive;
+    margin: 20px 0 10px; /* Margen superior reducido para acercarlo al campo Nombre y Apellido */
+    text-align: center; /* Centra el texto horizontalmente */
+}
+
+/* Campos que ocupan el 100% del ancho */
+.campo-full {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* Campos que ocupan el 50% del ancho (Teléfono y Ciudad) */
+.campo-1 {
+    display: flex;
+    gap: 10px; /* Espacio entre los campos */
+    margin-bottom: 15px;
+}
+
+.campo-1 .campo {
+    width: 50%; /* Cada campo ocupa la mitad del ancho */
+}
+
+/* Estilos comunes para los campos */
+.campo {
+    width: 100%;
+    padding: 10px;
+    background-color: #0e0e0e;
+    border: 1px solid #CF2D3A;
+    border-radius: 5px;
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+textarea.campo {
+    height: 100px; /* Altura del textarea */
+    resize: none; /* Evita que el usuario redimensione el textarea */
+}
+
+/* Botón Enviar */
+.btn-1 {
+    display: inline-block;
+    padding: 11px 25px;
+    background-color: #D82E37;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 20px;
+    font-family: 'Bebas Neue', cursive;
+    margin: 10px 0 20px; /* Margen superior reducido para acercarlo al campo Mensaje */
+    border: 0;
+    cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+}
+
+.btn-1:hover {
+    background-color: #B4272E;
+}
+
+/* Estilos para la nueva sección de información de contacto */
+.info-contacto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Cuadrícula adaptable */
+    gap: 20px; /* Espacio entre los elementos */
+    padding: 40px 20px; /* Padding interno */
+    background-color: #191919; /* Fondo oscuro */
+    margin-top: 20px; /* Margen superior */
+}
+
+.info-item {
+    text-align: left; /* Alinear texto a la izquierda */
+}
+
+.info-item h3 {
+    font-size: 20px; /* Tamaño del título */
+    color: #CF2D3A; /* Color rojo */
+    font-family: 'Bebas Neue', cursive;
+    margin-bottom: 10px; /* Margen inferior */
+}
+
+.info-item p {
+    font-size: 16px; /* Tamaño del texto */
+    color: #FFFFFF; /* Texto en blanco */
+    line-height: 1.6; /* Espaciado entre líneas */
+    margin: 5px 0; /* Margen entre párrafos */
+}
+
+.info-item strong {
+    font-weight: bold; /* Texto en negrita */
+}
+
+/* Estilos para las redes sociales */
+.redes-sociales .redes-container {
+    display: flex;
+    gap: 10px; /* Espacio entre los íconos */
+}
+.redes-sociales img {
+    width: 40px; /* Tamaño de los íconos */
+    height: 40px;
+    transition: transform 0.3s ease; /* Efecto de hover */
+}
+.redes-sociales img:hover {
+    transform: scale(1.1); /* Efecto de hover */
+}
+
+/* Texto del footer */
+.footer-txt {
+    text-align: center;
+    padding: 20px;
+    background-color: #070707;
+    color: #FFFFFF;
+}
